@@ -1,0 +1,175 @@
+{
+	"info": {
+		"name": "Movies API - CRUD",
+		"description": "Collection untuk testing Movies REST API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "GET All Movies",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/movies",
+					"host": ["{{base_url}}"],
+					"path": ["movies"]
+				},
+				"description": "Mendapatkan semua data movies dari database"
+			}
+		},
+		{
+			"name": "GET Movie by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/movies/1",
+					"host": ["{{base_url}}"],
+					"path": ["movies", "1"]
+				},
+				"description": "Mendapatkan detail movie berdasarkan ID"
+			}
+		},
+		{
+			"name": "Search Movies",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/movies/search?title=dark",
+					"host": ["{{base_url}}"],
+					"path": ["movies", "search"],
+					"query": [
+						{
+							"key": "title",
+							"value": "dark"
+						}
+					]
+				},
+				"description": "Mencari movies berdasarkan title"
+			}
+		},
+		{
+			"name": "POST Create Movie",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Avengers: Endgame\",\n  \"genre\": \"Action, Sci-Fi\",\n  \"director\": \"Anthony Russo, Joe Russo\",\n  \"release_year\": 2019,\n  \"rating\": 8.4,\n  \"duration\": 181\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/movies",
+					"host": ["{{base_url}}"],
+					"path": ["movies"]
+				},
+				"description": "Menambahkan movie baru ke database"
+			}
+		},
+		{
+			"name": "PUT Update Movie",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Avengers: Endgame\",\n  \"genre\": \"Action, Sci-Fi, Adventure\",\n  \"director\": \"Anthony Russo, Joe Russo\",\n  \"release_year\": 2019,\n  \"rating\": 8.5,\n  \"duration\": 181\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/movies/11",
+					"host": ["{{base_url}}"],
+					"path": ["movies", "11"]
+				},
+				"description": "Mengupdate data movie yang sudah ada"
+			}
+		},
+		{
+			"name": "DELETE Movie",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/movies/11",
+					"host": ["{{base_url}}"],
+					"path": ["movies", "11"]
+				},
+				"description": "Menghapus movie dari database"
+			}
+		},
+		{
+			"name": "Validation Error - Empty Fields",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"\",\n  \"genre\": \"\",\n  \"director\": \"\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/movies",
+					"host": ["{{base_url}}"],
+					"path": ["movies"]
+				},
+				"description": "Test validasi dengan field kosong"
+			}
+		},
+		{
+			"name": "Validation Error - Invalid Rating",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Test Movie\",\n  \"genre\": \"Action\",\n  \"director\": \"John Doe\",\n  \"release_year\": 2023,\n  \"rating\": 15,\n  \"duration\": 120\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/movies",
+					"host": ["{{base_url}}"],
+					"path": ["movies"]
+				},
+				"description": "Test validasi dengan rating tidak valid (>10)"
+			}
+		},
+		{
+			"name": "Movie Not Found",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/movies/9999",
+					"host": ["{{base_url}}"],
+					"path": ["movies", "9999"]
+				},
+				"description": "Test error 404 - Movie not found"
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
